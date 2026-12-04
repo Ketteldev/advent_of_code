@@ -84,7 +84,7 @@ defmodule Advent.Utility do
     integers? = Keyword.get(opts, :integers, false)
     splitter = Keyword.get(opts, :split, nil)
 
-    file_contents = file_path |> File.read!() |> break_lines(opts)
+    file_contents = file_path |> File.read!() |> String.trim_trailing() |> break_lines(opts)
 
     cond do
       grid? and digits? -> numerical_grid(file_contents)
